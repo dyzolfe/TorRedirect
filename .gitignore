@@ -1,9 +1,16 @@
-.venv/
+# Nuitka and PyInstaller build artifacts
+*.dist/
+*.build/
+*.onefile-build/
+*.exe
+build/
+dist/
 
+# Local settings and runtime caches
+config/settings.json
 __pycache__/
 *.pyc
 
-.idea/
-
-logs/
-*.log
+# Virtual environments
+venv/
+.venv/
