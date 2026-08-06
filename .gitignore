@@ -1,16 +1,30 @@
-# Nuitka and PyInstaller build artifacts
 *.dist/
 *.build/
 *.onefile-build/
-*.exe
+
 build/
 dist/
 
-# Local settings and runtime caches
-config/settings.json
-__pycache__/
-*.pyc
+*.exe
 
-# Virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+
 venv/
 .venv/
+env/
+ENV/
+
+config/settings.json
+!config/settings.example.json
+
+*.log
+*.tmp
+*.bak
+
+.vscode/
+.idea/
+
+.DS_Store
+Thumbs.db
