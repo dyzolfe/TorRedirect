@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout, QFrame, QCheckBox
 )
 from PySide6.QtCore import Qt, QThread, Signal
+from PySide6.QtGui import QIcon
 
 from src.config import load_settings, save_settings
 from src.redirector import SystemRedirector
@@ -45,15 +46,27 @@ class MainWindow(QWidget):
             port=self.settings['tor_port']
         )
 
-        self.setWindowFlags(Qt.FramelessWindowHint)
+        self.setWindowFlags(
+            Qt.WindowType.FramelessWindowHint |
+            Qt.WindowType.WindowSystemMenuHint
+        )
         self.setAttribute(Qt.WA_TranslucentBackground)
         self.setObjectName("window")
+        self.setWindowIcon(QIcon(self.resource_path("assets/torredirect/TorRedirect.ico")))
         self.setFixedSize(480, 400)
 
         self.setup_ui()
         self.apply_style()
         self.check_tor()
         self.restore_proxy_state()
+
+    def resource_path(self, relative_path):
+        try:
+            base_path = sys._MEIPASS
+        except Exception:
+            base_path = os.path.abspath(".")
+
+        return os.path.join(base_path, relative_path)
 
     def setup_ui(self):
         outer = QVBoxLayout(self)
